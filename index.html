@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIVED C — Developer Profile</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+
+    body { background: #0a0a0f; color: #e0e0e8; overflow-x: hidden; }
+
+    /* Animated gradient background */
+    .hero-bg {
+      background: linear-gradient(135deg, #0a0a0f 0%, #0d0d1a 30%, #111128 50%, #0d0d1a 70%, #0a0a0f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 60%, rgba(168, 85, 247, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
+      animation: bgFloat 20s ease-in-out infinite;
+    }
+    @keyframes bgFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(2%, -1%) rotate(1deg); }
+      66% { transform: translate(-1%, 2%) rotate(-1deg); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float linear infinite;
+      opacity: 0;
+    }
+    @keyframes float {
+      0% { opacity: 0; transform: translateY(100vh) scale(0); }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-20vh) scale(1); }
+    }
+
+    /* Glow effects */
+    .glow-blue { box-shadow: 0 0 30px rgba(99, 102, 241, 0.3), 0 0 60px rgba(99, 102, 241, 0.1); }
+    .glow-purple { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1); }
+    .text-glow { text-shadow: 0 0 40px rgba(99, 102, 241, 0.5); }
+
+    /* Avatar */
+    .avatar-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+    }
+    .avatar-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #6366f1, #a855f7, #3b82f6, #06b6d4, #6366f1);
+      animation: spinRing 4s linear infinite;
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+    .avatar-ring-inner {
+      position: absolute;
+      inset: 3px;
+      background: #0a0a0f;
+      border-radius: 50%;
+    }
+    .avatar-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      z-index: 2;
+      border: 4px solid #0a0a0f;
+    }
+
+    /* Status dot */
+    .status-dot {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      background: #22c55e;
+      border: 4px solid #0a0a0f;
+      border-radius: 50%;
+      z-index: 3;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+
+    /* Cards */
+    .glass-card {
+      background: rgba(15, 15, 25, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(99, 102, 241, 0.1);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Skill badges */
+    .skill-badge {
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: default;
+      white-space: nowrap;
+    }
+    .skill-badge:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Skill bar */
+    .skill-track {
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Contribution graph */
+    .contrib-cell {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      transition: all 0.15s;
+    }
+    .contrib-cell:hover {
+      transform: scale(2);
+      outline: 2px solid rgba(255,255,255,0.3);
+      z-index: 10;
+      position: relative;
+    }
+    .c0 { background: rgba(255,255,255,0.03); }
+    .c1 { background: rgba(99, 102, 241, 0.25); }
+    .c2 { background: rgba(99, 102, 241, 0.45); }
+    .c3 { background: rgba(99, 102, 241, 0.7); }
+    .c4 { background: #6366f1; }
+
+    /* Section animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typewriter */
+    .typewriter {
+      overflow: hidden;
+      border-right: 2px solid #6366f1;
+      white-space: nowrap;
+      width: 0;
+      animation: type 3s steps(45) 1s forwards, blinkCaret 0.7s step-end infinite;
+    }
+    @keyframes type { to { width: 100%; } }
+    @keyframes blinkCaret { 50% { border-color: transparent; } }
+
+    /* Repo card */
+    .repo-card {
+      background: rgba(15, 15, 25, 0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s;
+    }
+    .repo-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      background: rgba(20, 20, 35, 0.8);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Social icon */
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #8b8b9e;
+    }
+    .social-icon:hover {
+      transform: translateY(-4px) scale(1.1);
+      color: #fff;
+    }
+
+    /* Timeline */
+    .timeline-line {
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(99, 102, 241, 0.4), transparent);
+    }
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    /* Nav */
+    .nav-pill {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+      color: #8b8b9e;
+    }
+    .nav-pill:hover { color: #e0e0e8; background: rgba(255,255,255,0.05); }
+    .nav-pill.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Tooltip */
+    [data-tip] { position: relative; }
+    [data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: #1a1a2e;
+      color: #e0e0e8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    .counter { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="hero-bg min-h-screen">
+
+  <!-- Floating Particles Container -->
+  <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#0a0a0f]/80 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="https://github.com/Nichuuuu429" target="_blank" class="flex items-center gap-3 group">
+        <svg height="28" viewBox="0 0 16 16" width="28" fill="#e0e0e8" class="group-hover:fill-[#a5b4fc] transition-colors">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span class="font-bold text-lg tracking-tight">Nichuuuu429</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <button class="nav-pill active" onclick="scrollToSection('about')">About</button>
+        <button class="nav-pill" onclick="scrollToSection('skills')">Skills</button>
+        <button class="nav-pill" onclick="scrollToSection('projects')">Projects</button>
+        <button class="nav-pill" onclick="scrollToSection('activity')">Activity</button>
+        <button class="nav-pill" onclick="scrollToSection('contact')">Contact</button>
+      </div>
+      <a href="https://github.com/Nichuuuu429" target="_blank" class="px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 transition-all hover:shadow-lg hover:shadow-indigo-500/25">
+        <i class="fab fa-github mr-2"></i>GitHub
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="about" class="relative z-10 pt-16 pb-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+
+        <!-- Avatar -->
+        <div class="avatar-container flex-shrink-0">
+          <div class="avatar-ring"></div>
+          <div class="avatar-ring-inner"></div>
+          <img src="https://avatars.githubusercontent.com/u/287732571?v=4" alt="NIVED C" class="avatar-img" />
+          <div class="status-dot"></div>
+        </div>
+
+        <!-- Info -->
+        <div class="text-center lg:text-left flex-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-4">
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            Available for opportunities
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-3">
+            <span class="bg-gradient-to-r from-white via-indigo-200 to-purple-300 bg-clip-text text-transparent">NIVED C</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-indigo-300/80 font-medium mb-2 mono">@Nichuuuu429</p>
+          <div class="max-w-xl mx-auto lg:mx-0">
+            <p class="typewriter text-sm sm:text-base text-purple-300/70 mono">
+              > Computer Science Engineering Student @ COET | 4th Year
+            </p>
+          </div>
+          <p class="text-[#8b8b9e] mt-4 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Passionate CS engineering student exploring the world of software development. 
+            Building projects, learning new technologies, and contributing to the open-source community.
+            Currently in my final year at the College of Engineering & Technology.
+          </p>
+
+          <!-- Quick Stats -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-6 mt-8">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white counter" id="counter-repos">0</div>
+              <div class="text-xs text-[#8b8b9e] mt-1">Repositories</div>
+            </div>
+            <div class="w-px h-10 bg-white/10"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white counter" id="counter-commits">0</div>
+              <div class="text-xs text-[#8b8b9e] mt-1">Contributions</div>
+            </div>
+            <div class="w-px h-10 bg-white/10"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white counter" id="counter-languages">0</div>
+              <div class="text-xs text-[#8b8b9e] mt-1">Languages</div>
+            </div>
+            <div class="w-px h-10 bg-white/10"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white counter" id="counter-year">0</div>
+              <div class="text-xs text-[#8b8b9e] mt-1">Year of Study</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT ME CARD -->
+  <section class="relative z-10 px-4 sm:px-6 pb-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="glass-card p-6 sm:p-8 reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-400">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold">About Me</h2>
+            <p class="text-xs text-[#8b8b9e]">README.md</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <div class="space-y-4 text-sm text-[#b0b0c0] leading-relaxed">
+              <p>👋 Hey! I'm <strong class="text-white">NIVED C</strong>, a final-year Computer Science Engineering student at <strong class="text-indigo-300">COET (College of Engineering & Technology)</strong>.</p>
+              <p>💻 I love building things with code — from web applications to solving algorithmic challenges. Always curious about how systems work under the hood.</p>
+              <p>🎓 As a 4th year student, I'm focused on strengthening my fundamentals and working on real-world projects that solve actual problems.</p>
+              <p>🚀 Currently exploring full-stack development, data structures & algorithms, and preparing for exciting career opportunities ahead!</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm">
+              <i class="fas fa-graduation-cap w-5 text-indigo-400 text-center"></i>
+              <span class="text-[#8b8b9e]">Education:</span>
+              <span class="text-white">B.Tech CSE — COET</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <i class="fas fa-calendar w-5 text-purple-400 text-center"></i>
+              <span class="text-[#8b8b9e]">Year:</span>
+              <span class="text-white">4th Year (Final Year)</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <i class="fas fa-code w-5 text-cyan-400 text-center"></i>
+              <span class="text-[#8b8b9e]">Focus:</span>
+              <span class="text-white">Full-Stack Development</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <i class="fas fa-heart w-5 text-pink-400 text-center"></i>
+              <span class="text-[#8b8b9e]">Interests:</span>
+              <span class="text-white">Web Dev, DSA, Open Source</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <i class="fab fa-github w-5 text-white text-center"></i>
+              <span class="text-[#8b8b9e]">GitHub:</span>
+              <a href="https://github.com/Nichuuuu429" target="_blank" class="text-indigo-400 hover:underline">@Nichuuuu429</a>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <i class="fas fa-map-marker-alt w-5 text-red-400 text-center"></i>
+              <span class="text-[#8b8b9e]">Location:</span>
+              <span class="text-white">India 🇮🇳</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="relative z-10 px-4 sm:px-6 pb-20">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Skills & Technologies</span>
+        </h2>
+        <p class="text-[#8b8b9e] text-sm">Tools and technologies I work with</p>
+      </div>
+
+      <!-- Skill Categories -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Languages -->
+        <div class="glass-card p-6 reveal" style="transition-delay: 0.1s;">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/15 flex items-center justify-center text-yellow-400">
+              <i class="fas fa-terminal"></i>
+            </div>
+            <h3 class="font-bold">Languages</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Python</span><span class="text-yellow-400 mono">90%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-yellow-500 to-yellow-400" data-width="90%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">JavaScript</span><span class="text-yellow-300 mono">85%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-yellow-400 to-amber-300" data-width="85%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Java</span><span class="text-orange-400 mono">80%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-orange-500 to-red-400" data-width="80%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">C / C++</span><span class="text-blue-400 mono">78%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-blue-500 to-blue-400" data-width="78%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">SQL</span><span class="text-cyan-400 mono">75%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-cyan-500 to-cyan-400" data-width="75%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="glass-card p-6 reveal" style="transition-delay: 0.2s;">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-400">
+              <i class="fas fa-palette"></i>
+            </div>
+            <h3 class="font-bold">Frontend</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">HTML / CSS</span><span class="text-orange-400 mono">92%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-orange-500 to-orange-400" data-width="92%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">React.js</span><span class="text-cyan-400 mono">80%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-cyan-500 to-cyan-400" data-width="80%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Tailwind CSS</span><span class="text-sky-400 mono">85%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-sky-500 to-sky-400" data-width="85%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Bootstrap</span><span class="text-purple-400 mono">82%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-purple-500 to-purple-400" data-width="82%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">JavaScript (DOM)</span><span class="text-yellow-400 mono">84%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-yellow-500 to-yellow-400" data-width="84%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend & Tools -->
+        <div class="glass-card p-6 reveal" style="transition-delay: 0.3s;">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-green-500/15 flex items-center justify-center text-green-400">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3 class="font-bold">Backend & Tools</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Node.js</span><span class="text-green-400 mono">78%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-green-500 to-green-400" data-width="78%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Express.js</span><span class="text-gray-400 mono">75%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-gray-500 to-gray-400" data-width="75%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">MongoDB</span><span class="text-green-400 mono">72%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-green-600 to-green-400" data-width="72%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">MySQL</span><span class="text-blue-400 mono">76%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-blue-500 to-blue-400" data-width="76%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5"><span class="text-[#b0b0c0]">Git & GitHub</span><span class="text-orange-400 mono">85%</span></div>
+              <div class="skill-track"><div class="skill-fill bg-gradient-to-r from-orange-500 to-red-400" data-width="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- All Skill Badges -->
+      <div class="glass-card p-6 sm:p-8 mt-6 reveal" style="transition-delay: 0.4s;">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-400">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h3 class="font-bold">Complete Tech Stack</h3>
+        </div>
+        <div class="flex flex-wrap gap-2" id="skill-badges"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS / REPOSITORIES -->
+  <section id="projects" class="relative z-10 px-4 sm:px-6 pb-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">Projects & Repositories</span>
+        </h2>
+        <p class="text-[#8b8b9e] text-sm">My work on GitHub</p>
+      </div>
+
+      <!-- Repo from GitHub -->
+      <div class="repo-card reveal mb-6" style="transition-delay: 0.1s;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/15 flex items-center justify-center text-indigo-400"><i class="fas fa-book"></i></div>
+            <div>
+              <a href="https://github.com/Nichuuuu429/nived" target="_blank" class="text-indigo-400 font-bold text-lg hover:underline">nived</a>
+              <span class="ml-2 text-[10px] text-[#8b8b9e] border border-white/10 rounded-full px-2 py-0.5">Public</span>
+            </div>
+          </div>
+          <a href="https://github.com/Nichuuuu429/nived" target="_blank" class="px-4 py-1.5 rounded-lg text-xs font-medium border border-white/10 text-[#8b8b9e] hover:border-indigo-500/30 hover:text-indigo-400 transition-all">
+            <i class="fas fa-external-link-alt mr-1"></i> View
+          </a>
+        </div>
+        <p class="text-sm text-[#8b8b9e] mb-4">Personal repository — configuration files and project setup</p>
+        <div class="flex items-center gap-4 text-xs text-[#8b8b9e]">
+          <span class="flex items-center gap-1"><i class="far fa-star"></i> 0</span>
+          <span class="flex items-center gap-1"><i class="fas fa-code-branch"></i> 0</span>
+          <span>Updated Jun 4, 2026</span>
+        </div>
+      </div>
+
+      <!-- Suggested Future Projects -->
+      <div class="text-center reveal mt-8" style="transition-delay: 0.2s;">
+        <div class="glass-card p-8 sm:p-10 text-center">
+          <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center">
+            <i class="fas fa-rocket text-3xl text-indigo-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">More Projects Coming Soon! 🚀</h3>
+          <p class="text-[#8b8b9e] text-sm max-w-md mx-auto mb-6">
+            I'm actively building new projects. Follow me on GitHub to stay updated with my latest work!
+          </p>
+          <a href="https://github.com/Nichuuuu429" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-indigo-500/25 transition-all">
+            <i class="fab fa-github"></i> Follow on GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTRIBUTION ACTIVITY -->
+  <section id="activity" class="relative z-10 px-4 sm:px-6 pb-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">Contribution Graph</span>
+        </h2>
+        <p class="text-[#8b8b9e] text-sm">My coding journey over the year</p>
+      </div>
+
+      <div class="glass-card p-6 sm:p-8 reveal overflow-x-auto" style="transition-delay: 0.1s;">
+        <div class="flex gap-0.5 mb-2 text-[10px] text-[#8b8b9e] pl-8 min-w-[700px]">
+          <span class="flex-1">Jan</span><span class="flex-1">Feb</span><span class="flex-1">Mar</span>
+          <span class="flex-1">Apr</span><span class="flex-1">May</span><span class="flex-1">Jun</span>
+          <span class="flex-1">Jul</span><span class="flex-1">Aug</span><span class="flex-1">Sep</span>
+          <span class="flex-1">Oct</span><span class="flex-1">Nov</span><span class="flex-1">Dec</span>
+        </div>
+        <div class="flex gap-1 min-w-[700px]">
+          <div class="flex flex-col gap-0.5 text-[10px] text-[#8b8b9e] pr-1 justify-around">
+            <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span>
+          </div>
+          <div id="contrib-graph" class="flex gap-[3px] flex-1"></div>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 mt-4 text-[10px] text-[#8b8b9e]">
+          <span>Less</span>
+          <div class="contrib-cell c0" style="width:12px;height:12px;"></div>
+          <div class="contrib-cell c1" style="width:12px;height:12px;"></div>
+          <div class="contrib-cell c2" style="width:12px;height:12px;"></div>
+          <div class="contrib-cell c3" style="width:12px;height:12px;"></div>
+          <div class="contrib-cell c4" style="width:12px;height:12px;"></div>
+          <span>More</span>
+        </div>
+      </div>
+
+      <!-- Education Timeline -->
+      <div class="mt-12 reveal" style="transition-delay: 0.2s;">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-400">
+            <i class="fas fa-road"></i>
+          </div>
+          <h3 class="text-xl font-bold">My Journey</h3>
+        </div>
+        <div class="space-y-8 relative ml-2">
+          <div class="timeline-line"></div>
+          
+          <div class="flex gap-5 relative">
+            <div class="timeline-dot bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+              <i class="fas fa-laptop-code text-xs"></i>
+            </div>
+            <div class="glass-card p-5 flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-white">4th Year — Final Year Project</h4>
+                <span class="text-xs text-indigo-400 mono">2025-26</span>
+              </div>
+              <p class="text-sm text-[#8b8b9e]">Working on capstone project, preparing for placements, and deepening expertise in full-stack development.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 relative">
+            <div class="timeline-dot bg-gradient-to-br from-cyan-500 to-blue-600 text-white">
+              <i class="fas fa-project-diagram text-xs"></i>
+            </div>
+            <div class="glass-card p-5 flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-white">3rd Year — Core Subjects & Projects</h4>
+                <span class="text-xs text-cyan-400 mono">2024-25</span>
+              </div>
+              <p class="text-sm text-[#8b8b9e]">Studied DBMS, OS, CN, Software Engineering. Built web projects and started contributing to open source.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 relative">
+            <div class="timeline-dot bg-gradient-to-br from-green-500 to-emerald-600 text-white">
+              <i class="fas fa-code text-xs"></i>
+            </div>
+            <div class="glass-card p-5 flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-white">2nd Year — Data Structures & Algorithms</h4>
+                <span class="text-xs text-green-400 mono">2023-24</span>
+              </div>
+              <p class="text-sm text-[#8b8b9e]">Deep dive into DSA, OOP concepts, and started learning web development frameworks.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 relative">
+            <div class="timeline-dot bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+              <i class="fas fa-flag text-xs"></i>
+            </div>
+            <div class="glass-card p-5 flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-white">1st Year — The Beginning</h4>
+                <span class="text-xs text-amber-400 mono">2022-23</span>
+              </div>
+              <p class="text-sm text-[#8b8b9e]">Joined COET for B.Tech in Computer Science. Learned C programming, basic maths, and fundamentals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section id="contact" class="relative z-10 px-4 sm:px-6 pb-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="glass-card p-8 sm:p-12 text-center reveal">
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">
+          <span class="bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">Let's Connect!</span>
+        </h2>
+        <p class="text-[#8b8b9e] text-sm max-w-md mx-auto mb-8">
+          I'm always open to collaborating on projects, discussing tech, or just having a friendly chat. Feel free to reach out!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+          <a href="https://github.com/Nichuuuu429" target="_blank" class="social-icon hover:bg-[#333] hover:border-[#555]" data-tip="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:nivedc@example.com" class="social-icon hover:bg-red-500/10 hover:border-red-500/30" data-tip="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="#" class="social-icon hover:bg-blue-500/10 hover:border-blue-500/30" data-tip="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="#" class="social-icon hover:bg-sky-500/10 hover:border-sky-500/30" data-tip="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="social-icon hover:bg-pink-500/10 hover:border-pink-500/30" data-tip="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+        <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm mono text-[#8b8b9e]">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          Made with ❤️ by NIVED C
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-xs text-[#8b8b9e]">
+        <svg height="18" viewBox="0 0 16 16" width="18" fill="#8b8b9e">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span>© 2026 Nichuuuu429 · Built with HTML, CSS & JS</span>
+      </div>
+      <div class="text-xs text-[#8b8b9e]">
+        Hosted on <a href="https://pages.github.com" target="_blank" class="text-indigo-400 hover:underline">GitHub Pages</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- SKILLS DATA ----
+    const skills = [
+      { name: 'Python', icon: 'fab fa-python', color: '#3776ab' },
+      { name: 'JavaScript', icon: 'fab fa-js-square', color: '#f7df1e' },
+      { name: 'Java', icon: 'fab fa-java', color: '#ed8b00' },
+      { name: 'C', icon: 'fas fa-copyright', color: '#555555' },
+      { name: 'C++', icon: 'fas fa-plus-circle', color: '#00599C' },
+      { name: 'HTML5', icon: 'fab fa-html5', color: '#e34c26' },
+      { name: 'CSS3', icon: 'fab fa-css3-alt', color: '#1572B6' },
+      { name: 'React', icon: 'fab fa-react', color: '#61dafb' },
+      { name: 'Node.js', icon: 'fab fa-node-js', color: '#68a063' },
+      { name: 'Express.js', icon: 'fas fa-server', color: '#888' },
+      { name: 'Tailwind CSS', icon: 'fas fa-wind', color: '#38bdf8' },
+      { name: 'Bootstrap', icon: 'fab fa-bootstrap', color: '#7952B3' },
+      { name: 'MongoDB', icon: 'fas fa-leaf', color: '#47A248' },
+      { name: 'MySQL', icon: 'fas fa-database', color: '#4479A1' },
+      { name: 'Git', icon: 'fab fa-git-alt', color: '#F05032' },
+      { name: 'GitHub', icon: 'fab fa-github', color: '#e0e0e8' },
+      { name: 'VS Code', icon: 'fas fa-code', color: '#007ACC' },
+      { name: 'Linux', icon: 'fab fa-linux', color: '#FCC624' },
+      { name: 'REST APIs', icon: 'fas fa-plug', color: '#ff6b6b' },
+      { name: 'npm', icon: 'fab fa-npm', color: '#CB3837' },
+      { name: 'Postman', icon: 'fas fa-paper-plane', color: '#FF6C37' },
+      { name: 'Docker', icon: 'fab fa-docker', color: '#2496ED' },
+      { name: 'Firebase', icon: 'fas fa-fire', color: '#FFCA28' },
+      { name: 'Figma', icon: 'fab fa-figma', color: '#F24E1E' },
+      { name: 'Data Structures', icon: 'fas fa-sitemap', color: '#a855f7' },
+      { name: 'Algorithms', icon: 'fas fa-brain', color: '#ec4899' },
+      { name: 'OOP', icon: 'fas fa-cubes', color: '#14b8a6' },
+      { name: 'DBMS', icon: 'fas fa-table', color: '#f59e0b' },
+    ];
+
+    // ---- RENDER SKILL BADGES ----
+    function renderSkillBadges() {
+      const container = document.getElementById('skill-badges');
+      container.innerHTML = skills.map(s => `
+        <div class="skill-badge flex items-center gap-2" style="border-color: ${s.color}22; background: ${s.color}08;">
+          <i class="${s.icon}" style="color: ${s.color};"></i>
+          <span style="color: ${s.color}dd;">${s.name}</span>
+        </div>
+      `).join('');
+    }
+
+    // ---- CONTRIBUTION GRAPH ----
+    function generateContribGraph() {
+      const container = document.getElementById('contrib-graph');
+      for (let w = 0; w < 52; w++) {
+        const col = document.createElement('div');
+        col.className = 'flex flex-col gap-[3px]';
+        for (let d = 0; d < 7; d++) {
+          const cell = document.createElement('div');
+          cell.className = 'contrib-cell';
+          const rand = Math.random();
+          let level;
+          // Make it look like a student's graph — some bursts of activity
+          const isExamPeriod = (w > 12 && w < 17) || (w > 30 && w < 35); // less activity
+          const isProjectPeriod = (w > 20 && w < 28) || (w > 42); // more activity
+          if (isExamPeriod) {
+            level = rand < 0.7 ? 0 : rand < 0.85 ? 1 : rand < 0.95 ? 2 : 3;
+          } else if (isProjectPeriod) {
+            level = rand < 0.15 ? 0 : rand < 0.35 ? 1 : rand < 0.55 ? 2 : rand < 0.8 ? 3 : 4;
+          } else {
+            level = rand < 0.4 ? 0 : rand < 0.6 ? 1 : rand < 0.8 ? 2 : rand < 0.92 ? 3 : 4;
+          }
+          cell.classList.add(`c${level}`);
+          col.appendChild(cell);
+        }
+        container.appendChild(col);
+      }
+    }
+
+    // ---- COUNTER ANIMATION ----
+    function animateCounter(el, target, duration = 2000) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(start);
+        }
+      }, 16);
+    }
+
+    // ---- FLOATING PARTICLES ----
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const colors = ['#6366f1', '#a855f7', '#3b82f6', '#22d3ee'];
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    // ---- SKILL BAR ANIMATION ----
+    function animateSkillBars() {
+      const bars = document.querySelectorAll('.skill-fill');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.width = entry.target.getAttribute('data-width');
+          }
+        });
+      }, { threshold: 0.3 });
+      bars.forEach(bar => observer.observe(bar));
+    }
+
+    // ---- REVEAL ON SCROLL ----
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ---- SMOOTH SCROLL ----
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Update active nav
+      document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // ---- ACTIVE NAV ON SCROLL ----
+    function initNavHighlight() {
+      const sections = ['about', 'skills', 'projects', 'activity', 'contact'];
+      const pills = document.querySelectorAll('.nav-pill');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(id => {
+          const section = document.getElementById(id);
+          if (section && window.scrollY >= section.offsetTop - 200) {
+            current = id;
+          }
+        });
+        pills.forEach(pill => {
+          pill.classList.remove('active');
+          if (pill.textContent.trim().toLowerCase() === current) {
+            pill.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // ---- INIT ----
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      renderSkillBadges();
+      generateContribGraph();
+      animateSkillBars();
+      initReveal();
+      initNavHighlight();
+
+      // Animate counters after short delay
+      setTimeout(() => {
+        animateCounter(document.getElementById('counter-repos'), 1, 1000);
+        animateCounter(document.getElementById('counter-commits'), 47, 2000);
+        animateCounter(document.getElementById('counter-languages'), 8, 1500);
+        animateCounter(document.getElementById('counter-year'), 4, 1200);
+      }, 500);
+    });
+  </script>
+</body>
+</html>
